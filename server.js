@@ -1,5 +1,4 @@
 const http = require("http");
-const { json } = require("stream/consumers");
 const PORT = process.env.PORT || 8000;
 
 // Temporary demo users (in-memory database)
@@ -47,7 +46,7 @@ const server = http.createServer((req, res) => {
             data = 'request Invalid'
             statusCode = 400     // 400 Bad Request
             contentType = 'text/plain'
-          } else if (req.url.match(/\/api\/users\/([0-9]+)/)) {
+          } else if (req.url.match(/\/api\/users\/([0-9]+)$/)) {
             let usr = users.find(x => x.id === ID)
             if (usr) {
               console.log(usr)
@@ -61,7 +60,7 @@ const server = http.createServer((req, res) => {
             statusCode = 404   // 404 Not Found
             contentType = 'text/plain'
           }
-          } 
+          }
       }else {
         // Any other URL that doesn't match above cases
         data = 'Not Found'
