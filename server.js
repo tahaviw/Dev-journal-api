@@ -41,13 +41,13 @@ const server = http.createServer((req, res) => {
         data = JSON.stringify(users)
         statusCode = 200
       } else if (req.url.match(/\/api\/users\//)) {
-        let usr = users.find(x => x.id === ID)
         if (Number.isNaN(ID) || ID <= 0 || !Number.isInteger(ID)) {
           console.log("request invalid only numbers are allowed")
           data = 'request Invalid'
           statusCode = 400     // 400 Bad Request
           contentType = 'text/plain'
         } else if (req.url.match(/^\/api\/users\/([0-9]+)$/)) {
+          let usr = users.find(x => x.id === ID)
           if (usr) {
             console.log(usr)
             // User found: send their data as JSON
@@ -61,7 +61,7 @@ const server = http.createServer((req, res) => {
             contentType = 'text/plain'
           }
         }else {
-          statusCode = 400
+          statusCode = 404
           data = 'No matching URL path'
         }
       } else {
