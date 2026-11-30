@@ -14,8 +14,15 @@ const server = http.createServer((req, res) => {
   // Log the incoming request method (GET, POST, etc.) and URL path
   console.log(req.method);
   console.log(req.url);
-
+  
   try {
+    // handle Home page request
+    const handleHome = () => {
+      console.log('Welcome Home')
+      data = "Welcome:\n Homepage";
+      statusCode = 200
+    }
+    
     // Default response values
     let data = "";
     let statusCode = 200;
@@ -30,9 +37,7 @@ const server = http.createServer((req, res) => {
 
       if (req.url === "/") {
         // Homepage route
-        console.log('Welcome Home')
-        data = "Welcome:\n Homepage";
-        statusCode = 200
+        handleHome()
       } else if (req.url === "/about") {
         // About page route
         data = 'About:\n This Backend project is to implement\n my Knowledge and current learning'
@@ -60,7 +65,7 @@ const server = http.createServer((req, res) => {
             statusCode = 404   // 404 Not Found
             contentType = 'text/plain'
           }
-        }else {
+        } else {
           statusCode = 404
           data = 'No matching URL path'
         }
