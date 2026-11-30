@@ -14,7 +14,7 @@ const server = http.createServer((req, res) => {
   // Log the incoming request method (GET, POST, etc.) and URL path
   console.log(req.method);
   console.log(req.url);
-  
+
   try {
     // Default response values
     let data = "";
@@ -28,10 +28,17 @@ const server = http.createServer((req, res) => {
       statusCode = 200
     }
 
+    // handle About page request
     const handleAbout = () => {
-        // About page route
-        data = 'About:\n This Backend project is to implement\n my Knowledge and current learning'
-        statusCode = 200
+      // About page route
+      data = 'About:\n This Backend project is to implement\n my Knowledge and current learning'
+      statusCode = 200
+    }
+
+    // handle Users request
+    const handleGetUsers = () => {
+      data = JSON.stringify(users)
+      statusCode = 200
     }
 
     // Only handle GET requests
@@ -47,8 +54,7 @@ const server = http.createServer((req, res) => {
       } else if (req.url === "/about") {
         handleAbout()
       } else if (req.url === '/api/users') {
-        data = JSON.stringify(users)
-        statusCode = 200
+        handleGetUsers()
       } else if (req.url.match(/\/api\/users\//)) {
         if (Number.isNaN(ID) || ID <= 0 || !Number.isInteger(ID)) {
           console.log("request invalid only numbers are allowed")
