@@ -41,6 +41,13 @@ const server = http.createServer((req, res) => {
       statusCode = 200
     }
 
+    const handleGetUserById = (usr) => {
+      console.log(usr)
+      // User found: send their data as JSON
+      data = JSON.stringify(usr)
+      contentType = 'application/json'
+    }
+    
     // Only handle GET requests
     if (req.method === "GET") {
       // Split the URL by "/" to examine path segments
@@ -64,10 +71,7 @@ const server = http.createServer((req, res) => {
         } else if (req.url.match(/^\/api\/users\/([0-9]+)$/)) {
           let usr = users.find(x => x.id === ID)
           if (usr) {
-            console.log(usr)
-            // User found: send their data as JSON
-            data = JSON.stringify(usr)
-            contentType = 'application/json'
+            handleGetUserById(usr)
           } else {
             // User not found in the array
             data = 'User Not Found'
