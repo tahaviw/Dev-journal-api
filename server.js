@@ -16,17 +16,23 @@ const server = http.createServer((req, res) => {
   console.log(req.url);
   
   try {
+    // Default response values
+    let data = "";
+    let statusCode = 200;
+    let contentType = "text/plain";
+
     // handle Home page request
     const handleHome = () => {
       console.log('Welcome Home')
       data = "Welcome:\n Homepage";
       statusCode = 200
     }
-    
-    // Default response values
-    let data = "";
-    let statusCode = 200;
-    let contentType = "text/plain";
+
+    const handleAbout = () => {
+        // About page route
+        data = 'About:\n This Backend project is to implement\n my Knowledge and current learning'
+        statusCode = 200
+    }
 
     // Only handle GET requests
     if (req.method === "GET") {
@@ -39,9 +45,7 @@ const server = http.createServer((req, res) => {
         // Homepage route
         handleHome()
       } else if (req.url === "/about") {
-        // About page route
-        data = 'About:\n This Backend project is to implement\n my Knowledge and current learning'
-        statusCode = 200
+        handleAbout()
       } else if (req.url === '/api/users') {
         data = JSON.stringify(users)
         statusCode = 200
