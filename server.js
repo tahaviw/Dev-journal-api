@@ -40,7 +40,8 @@ const server = http.createServer((req, res) => {
       data = JSON.stringify(users)
       statusCode = 200
     }
-
+    
+    // handle User by ID request
     const handleGetUserById = (usr) => {
       console.log(usr)
       // User found: send their data as JSON
@@ -48,24 +49,31 @@ const server = http.createServer((req, res) => {
       contentType = 'application/json'
     }
     
-    // Only handle GET requests
-    if (req.method === "GET") {
-      // Split the URL by "/" to examine path segments
-      // Example: "/api/users/2" -> ['', 'api', 'users', '2']
-      const parts = req.url.split("/");
-      let ID = Number(parts[3]);
-
-      if (req.url === "/") {
-        // Homepage route
-        handleHome()
-      } else if (req.url === "/about") {
-        handleAbout()
-      } else if (req.url === '/api/users') {
-        handleGetUsers()
-      } else if (req.url.match(/\/api\/users\//)) {
-        if (Number.isNaN(ID) || ID <= 0 || !Number.isInteger(ID)) {
-          console.log("request invalid only numbers are allowed")
-          data = 'request Invalid'
+    const handleNotFound = (message) => {
+            // User not found in the array
+            data = message
+            statusCode = 404   // 404 Not Found
+            contentType = 'text/plain'
+          }
+          
+          // Only handle GET requests
+          if (req.method === "GET") {
+            // Split the URL by "/" to examine path segments
+            // Example: "/api/users/2" -> ['', 'api', 'users', '2']
+            const parts = req.url.split("/");
+            let ID = Number(parts[3]);
+            
+            if (req.url === "/") {
+              // Homepage route
+              handleHome()
+            } else if (req.url === "/about") {
+              handleAbout()
+            } else if (req.url === '/api/users') {
+              handleGetUsers()
+            } else if (req.url.match(/\/api\/users\//)) {
+              if (Number.isNaN(ID) || ID <= 0 || !Number.isInteger(ID)) {
+                console.log("request invalid only numbers are allowed")
+                data = 'request Invalid'
           statusCode = 400     // 400 Bad Request
           contentType = 'text/plain'
         } else if (req.url.match(/^\/api\/users\/([0-9]+)$/)) {
@@ -73,21 +81,15 @@ const server = http.createServer((req, res) => {
           if (usr) {
             handleGetUserById(usr)
           } else {
-            // User not found in the array
-            data = 'User Not Found'
+            handleNotFound('User Not Found')
             console.log('No such a user Id')
-            statusCode = 404   // 404 Not Found
-            contentType = 'text/plain'
           }
         } else {
-          statusCode = 404
-          data = 'No matching URL path'
+          handleNotFound('No matching URL path')
         }
       } else {
         // Any other URL that doesn't match above cases
-        data = 'Not Found'
-        statusCode = 404       // 404 Not Found
-        contentType = 'text/plain'
+        handleNotFound('Not Found')
       }
 
     } else {
