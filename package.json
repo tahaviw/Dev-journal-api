@@ -18,7 +18,7 @@
   "scripts": {
     "start": "node index",
     "dev": "nodemon index",
-    "server": "nodemon --env-file=.env server",
+    "server": "nodemon --env-file=.env RawServer",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
