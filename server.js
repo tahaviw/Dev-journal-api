@@ -39,6 +39,7 @@ const server = http.createServer((req, res) => {
     const handleGetUsers = () => {
       data = JSON.stringify(users)
       statusCode = 200
+      contentType = 'application/json'
     }
     
     // handle User by ID request
