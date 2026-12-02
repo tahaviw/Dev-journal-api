@@ -1,3 +1,5 @@
+//  Api Server With No framework
+// ------------------------------
 const http = require("http");
 const PORT = process.env.PORT || 8000;
 
@@ -6,6 +8,8 @@ const users = [
   { id: 1, name: "taha" },
   { id: 2, name: "yussef" },
   { id: 3, name: "ilias" },
+  { id: 4, name: "Rachid" },
+  { id: 5, name: "Otman" },
 ];
 
 
@@ -17,7 +21,7 @@ const server = http.createServer((req, res) => {
 
   try {
     // Default response values
-    let data = "";
+    let data = ``;
     let statusCode = 200;
     let contentType = "text/plain";
 
@@ -46,8 +50,7 @@ const server = http.createServer((req, res) => {
     const handleGetUserById = (usr) => {
       console.log(usr)
       // User found: send their data as JSON
-      data = JSON.stringify(usr)
-      contentType = 'application/json'
+      data = usr
     }
     
     const handleNotFound = (message) => {
@@ -80,7 +83,7 @@ const server = http.createServer((req, res) => {
         } else if (req.url.match(/^\/api\/users\/([0-9]+)$/)) {
           let usr = users.find(x => x.id === ID)
           if (usr) {
-            handleGetUserById(usr)
+            handleGetUserById(`User Id: ${usr.id}\nUser Name: ${usr.name}`)
           } else {
             handleNotFound('User Not Found')
             console.log('No such a user Id')
