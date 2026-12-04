@@ -1,9 +1,14 @@
-const fs = require("fs");
-const { v4: uuid } = require("uuid");
+import fs from "fs";
+import { v4 as uuid } from "uuid";
+import { fileURLToPath } from "url";
+
 // Path Module :
-const path = require("path");
+import path from "path"
+import today from "./getToday.js"
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const ID = uuid()
-const today = require("./getToday")
+
 fs.readFile(path.join(__dirname, "data", "journal.txt"), "utf8", (err, data) => {
   // utf8 turns Buffer into String
   // exemple of buffer : <Buffer 74 61 73 6b...>
