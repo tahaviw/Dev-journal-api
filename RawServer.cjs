@@ -1,7 +1,7 @@
 //  Api Server With No framework
 // ------------------------------
 const http = require("http");
-const PORT = process.env.PORT || 8000;
+const PORT = process.env.PORT || 8050;
 
 // Temporary demo users (in-memory database)
 const users = [
