@@ -4,13 +4,7 @@ const http = require("http");
 const PORT = process.env.PORT || 8050;
 
 // Temporary demo users (in-memory database)
-const users = [
-  { id: 1, name: "taha" },
-  { id: 2, name: "yussef" },
-  { id: 3, name: "ilias" },
-  { id: 4, name: "Rachid" },
-  { id: 5, name: "Otman" },
-];
+const users = require('./data/users.json')
 
 
 // Create the HTTP server
