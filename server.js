@@ -1,20 +1,20 @@
-import express from 'express'
-import path from 'path'
-import fs from 'fs'
-// to read throught directories
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import express from "express";
+import path from "path";
+import users from "./data/users.json" with { type : 'json' }
 
-const app = express()
-const PORT = 8000
-const users = fs.readFile(path.join(__dirname, 'data', 'users.json'))
+const app = express();
+const PORT = 8000;
 
-console.log(users)
-app.get('/', (req, res) => {
-    console.log(req.method)
-    res.send('Welcome Home')
-})
+app.get("/api/users", (req, res) => {
+  console.log(req.url);
+  res.send(users);
+});
 
-app.listen(PORT, () => { 
-    console.log(`server running on PORT:${PORT}`) 
-})
+app.get("/", (req, res) => {
+  console.log(req.url);
+  res.send("Welcome Home");
+});
+
+app.listen(PORT, () => {
+  console.log(`server running on PORT:${PORT}`);
+});
