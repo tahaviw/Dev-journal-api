@@ -24,9 +24,22 @@ app.get("/api/users/:id", (req, res) => {
 
 // all users
 app.get("/api/users", (req, res) => {
-  console.log(req.url);
+  console.log(`Url :${req.url}`);
   res.status(200).json(users);
 });
+
+// query filtration
+app.get("/api/users", (req, res) => {
+  console.log(`Url :${req.url}`);
+  const userName = req.query.name;
+  const queryUser = users.find((user) => user.name === userName);
+  console.log(`Your query name injected is ${userName}`);
+  if (!queryUser) {
+    res.status(404).send(`user with this Name:${userName} is Not Found`);
+  }
+  res.json(queryUser);
+});
+
 app.listen(PORT, () => {
   console.log(`server running on PORT:${PORT}`);
 });
