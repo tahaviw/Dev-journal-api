@@ -1,5 +1,6 @@
 import express from "express";
 import users from "./data/users.json" with { type: "json" };
+import posts from "./data/journal.json" with { type: "json" };
 
 const app = express();
 const PORT = 8000;
@@ -24,22 +25,31 @@ app.get("/api/users/:id", (req, res) => {
 
 // all users
 app.get("/api/users", (req, res) => {
-  console.log(`Url :${req.url}`);
-  res.status(200).json(users);
-});
-
-// query filtration
-app.get("/api/users", (req, res) => {
-  console.log(`Url :${req.url}`);
-  const userName = req.query.name;
-  const queryUser = users.find((user) => user.name === userName);
-  console.log(`Your query name injected is ${userName}`);
-  if (!queryUser) {
-    res.status(404).send(`user with this Name:${userName} is Not Found`);
+  // URL
+    console.log(`Url :${req.url}`);
+  // query filtration
+    const userName = req.query.name;
+    const queryUser = users.find((user) => user.name === userName);
+  // check userName and queryUser
+    console.log(queryUser)
+    console.log(`Your query name injected is ${userName}`);
+  // conditions
+  if (queryUser && userName) {
+      res.json(queryUser);
+    }else if(!queryUser && userName){
+        res.status(404).send(`user with this Name:${userName} is Not Found`);
+    } else {
+        res.status(200).json(users);
   }
-  res.json(queryUser);
+
 });
 
+// all posts
+app.get("/api/posts", (req, res)=> {
+    res.status(200).json(posts)
+})
+
+// launch Server
 app.listen(PORT, () => {
   console.log(`server running on PORT:${PORT}`);
 });
