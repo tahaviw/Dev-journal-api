@@ -26,28 +26,32 @@ app.get("/api/users/:id", (req, res) => {
 // all users
 app.get("/api/users", (req, res) => {
   // URL
-    console.log(`Url :${req.url}`);
+  console.log(`Url :${req.url}`);
   // query filtration
-    const userName = req.query.name;
-    const queryUser = users.find((user) => user.name === userName);
+  const userName = req.query.name;
+  const queryUser = users.filter(
+    (user) => user.name === userName.toLowerCase(), // we used toLowerCase() to see if they match despite capital differences
+  );
   // check userName and queryUser
-    console.log(queryUser)
-    console.log(`Your query name injected is ${userName}`);
+  console.log(queryUser);
+  console.log(`Your query name injected is ${userName}`);
   // conditions
   if (queryUser && userName) {
-      res.json(queryUser);
-    }else if(!queryUser && userName){
-        res.status(404).send(`user with this Name:${userName} is Not Found`);
-    } else {
-        res.status(200).json(users);
+    res.json(queryUser);
+    return;
+  } else if (!queryUser && userName) {
+    res.status(404).send(`user with this Name:${userName} is Not Found`);
+    return;
+  } else {
+    res.status(200).json(users);
+    return;
   }
-
 });
 
 // all posts
-app.get("/api/posts", (req, res)=> {
-    res.status(200).json(posts)
-})
+app.get("/api/posts", (req, res) => {
+  res.status(200).json(posts);
+});
 
 // launch Server
 app.listen(PORT, () => {
