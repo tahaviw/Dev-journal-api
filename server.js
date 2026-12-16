@@ -15,7 +15,7 @@ app.get("/api/users/:id", (req, res) => {
   if (ID > 0 && Number.isInteger(ID)) {
     const user = users.find((user) => user.id === ID);
     if (!user) {
-      res.status(404).send(`user with this id: ${ID} is Not found`);
+      return res.status(404).send(`user with this id: ${ID} is Not found`);
     }
     res.json(user);
   } else {
@@ -61,7 +61,29 @@ app.use(express.urlencoded({ extended: false }));
 // POST request
 app.post("/api/posts/", (req, res) => {
   console.log(req.body);
-  res.status(201).json(req.body.title);
+  if (!req.body) {
+    console.log(`Nothing To Add :Title & Content Missing !!`);
+    return res.status(400).send(`Enter a Title and Content`);
+  }
+  const newPost = {
+    id: posts.length + 1,
+    title: req.body.title,
+    content: req.body.content,
+  };
+
+  if (newPost.content === "" && newPost.title === "") {
+    console.log(`Title & Content Missing !!`);
+    return res.status(400).send(`Enter a Title and Content`);
+  } else if (!newPost.content || newPost.content === "") {
+    console.log(`Content's Missing !!`);
+    return res.status(400).send(`Enter a Content`);
+  } else if (!newPost.title || newPost.title === "") {
+    console.log(`Title's Missing !!`);
+    return res.status(400).send(`Enter a Title`);
+  }
+  posts.push(newPost);
+  console.log(`Post Id:${newPost.id} added Succefully !`);
+  res.status(201).json(newPost);
 });
 
 // launch Server
