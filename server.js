@@ -53,6 +53,17 @@ app.get("/api/posts", (req, res) => {
   res.status(200).json(posts);
 });
 
+// JSON middleware
+app.use(express.json());
+// Urlencoded middleware
+app.use(express.urlencoded({ extended: false }));
+
+// POST request
+app.post("/api/posts/", (req, res) => {
+  console.log(req.body);
+  res.status(201).json(req.body.title);
+});
+
 // launch Server
 app.listen(PORT, () => {
   console.log(`server running on PORT:${PORT}`);
