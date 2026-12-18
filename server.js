@@ -27,21 +27,24 @@ app.get("/api/users/:id", (req, res) => {
 app.get("/api/users", (req, res) => {
   // URL
   console.log(`Url :${req.url}`);
-  // query filtration
-  const userName = req.query.name;
-  const queryUser = users.filter(
-    (user) => user.name === userName.toLowerCase(), // we used toLowerCase() to see if they match despite capital differences
-  );
-  // check userName and queryUser
-  console.log(queryUser);
-  console.log(`Your query name injected is ${userName}`);
-  // conditions
-  if (queryUser && userName) {
-    res.json(queryUser);
-    return;
-  } else if (!queryUser && userName) {
-    res.status(404).send(`user with this Name:${userName} is Not Found`);
-    return;
+  if (req.query.name) {
+    // query filtration
+    const userName = req.query.name;
+    const queryUser = users.filter(
+      (user) => user.name === userName.toLowerCase(), // we used toLowerCase() to see if they match despite capital differences
+    );
+    // check userName and queryUser
+    console.log(queryUser);
+    console.log("type of queryUser:", typeof queryUser);
+    console.log(`Your query name injected is ${userName}`);
+    // conditions
+    if (queryUser.length != 0 && userName) {
+      res.json(queryUser);
+      return;
+    } else if (userName) {
+      res.status(404).send(`user with this Name:${userName} is Not Found`);
+      return;
+    }
   } else {
     res.status(200).json(users);
     return;
@@ -60,15 +63,16 @@ app.use(express.urlencoded({ extended: false }));
 
 // POST request
 app.post("/api/posts/", (req, res) => {
-  console.log(req.body);
+  console.log("Request Body =", req.body);
   if (!req.body) {
     console.log(`Nothing To Add :Title & Content Missing !!`);
     return res.status(400).send(`Enter a Title and Content`);
   }
   const newPost = {
     id: posts.length + 1,
-    title: req.body.title,
-    content: req.body.content,
+    // .trim() remove empty spaces from a string so a value filled with space is considered empty
+    title: req.body.title.trim(),
+    content: req.body.content.trim(),
   };
 
   if (newPost.content === "" && newPost.title === "") {
