@@ -4,6 +4,12 @@ import posts from "./data/journal.json" with { type: "json" };
 
 const app = express();
 const PORT = 8000;
+
+// JSON middleware
+app.use(express.json());
+// Urlencoded middleware
+app.use(express.urlencoded({ extended: false }));
+
 // home page
 app.get("/", (req, res) => {
   console.log(req.url);
@@ -55,11 +61,6 @@ app.get("/api/users", (req, res) => {
 app.get("/api/posts", (req, res) => {
   res.status(200).json(posts);
 });
-
-// JSON middleware
-app.use(express.json());
-// Urlencoded middleware
-app.use(express.urlencoded({ extended: false }));
 
 // POST request
 app.post("/api/posts/", (req, res) => {
