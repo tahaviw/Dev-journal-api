@@ -9,10 +9,15 @@ const PORT = 8000;
 app.use(express.json());
 // Urlencoded middleware
 app.use(express.urlencoded({ extended: false }));
-
+// Middle Ware
+const UrlMiddleware = (req, res, next) => {
+  console.log(`Methode:${req.method}`);
+  console.log(`Url:${req.url}`);
+  next();
+};
 // home page
 app.get("/", (req, res) => {
-  console.log(req.url);
+  app.use(UrlMiddleware);
   res.send("Welcome Home");
 });
 // user by id
@@ -31,8 +36,8 @@ app.get("/api/users/:id", (req, res) => {
 
 // all users
 app.get("/api/users", (req, res) => {
-  // URL
-  console.log(`Url :${req.url}`);
+  // Apply middleware
+  app.use(UrlMiddleware);
   if (req.query.name) {
     // query filtration
     const userName = req.query.name;
