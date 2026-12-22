@@ -15,9 +15,9 @@ const UrlMiddleware = (req, res, next) => {
   console.log(`Url:${req.url}`);
   next();
 };
+app.use(UrlMiddleware);
 // home page
 app.get("/", (req, res) => {
-  app.use(UrlMiddleware);
   res.send("Welcome Home");
 });
 // user by id
@@ -37,7 +37,6 @@ app.get("/api/users/:id", (req, res) => {
 // all users
 app.get("/api/users", (req, res) => {
   // Apply middleware
-  app.use(UrlMiddleware);
   if (req.query.name) {
     // query filtration
     const userName = req.query.name;
