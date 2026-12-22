@@ -37,14 +37,14 @@ app.get("/api/users", (req, res) => {
     // query filtration
     const userName = req.query.name;
     const queryUser = users.filter(
-      (user) => user.name === userName.toLowerCase(), // we used toLowerCase() to see if they match despite capital differences
+      (user) => user.name.toLowerCase() === userName.toLowerCase(), // we used toLowerCase() to see if they match despite capital differences
     );
     // check userName and queryUser
     console.log(queryUser);
     console.log("type of queryUser:", typeof queryUser);
     console.log(`Your query name injected is ${userName}`);
     // conditions
-    if (queryUser.length != 0 && userName) {
+    if (queryUser.length != 0) {
       res.json(queryUser);
       return;
     } else if (userName) {
