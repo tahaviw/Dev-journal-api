@@ -66,6 +66,20 @@ app.get("/api/posts", (req, res) => {
   res.status(200).json(posts);
 });
 
+// Get posts By ID
+app.get("/api/posts/:id", (req, res) => {
+  const ID = Number(req.params.id);
+  if (ID > 0 && Number.isInteger(ID)) {
+    const post = posts.find((post) => Number(post.id) === ID);
+    if (!post) {
+      return res.status(404).send(`post with this id: ${ID} is Not found`);
+    }
+    res.json(post);
+  } else {
+    res.status(400).send("Bad request");
+  }
+});
+
 // POST request
 app.post("/api/posts/", (req, res) => {
   console.log("Request Body =", req.body);
