@@ -109,6 +109,22 @@ app.post("/api/posts/", (req, res) => {
   res.status(201).json(newPost);
 });
 
+// PUT request
+app.put("/api/posts/:id", (req, res) => {
+  const ID = Number(req.params.id);
+  if (ID > 0 && Number.isInteger(ID)) {
+    const post = posts.find((post) => Number(post.id) === ID);
+    if (!post) {
+      return res.status(404).send(`post with this id: ${ID} is Not found`);
+    }
+    post.title = req.body.title;
+    post.content = req.body.content;
+    res.json(post);
+  } else {
+    res.status(400).send("Bad request");
+  }
+});
+
 // launch Server
 app.listen(PORT, () => {
   console.log(`server running on PORT:${PORT}`);
