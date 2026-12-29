@@ -23,21 +23,28 @@ The goal is to develop practical backend engineering skills by understanding how
 ## Getting Started
 ```
 git clone https://github.com/tahaviw/Dev-journal-api.git
+```
+```
 cd Dev-journal-api
+```
+```
 npm install
+```
+```
 npm run server
 ```
 
 ## Current API Routes
 
 Method	Endpoint	Description
-
+```
 GET	/	Homepage
 GET	/about	About page
 GET	/api/users	Get all users
 GET	/api/users/:id	Get a user by ID
+```
 
-Main Objective
+## Main Objective
 
 Build a functional REST API while strengthening backend fundamentals, then progress toward database integration, authentication, and full CRUD operations.
 
