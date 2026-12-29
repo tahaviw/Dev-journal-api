@@ -9,10 +9,15 @@ const PORT = 8000;
 app.use(express.json());
 // Urlencoded middleware
 app.use(express.urlencoded({ extended: false }));
-
+// Middle Ware
+const UrlMiddleware = (req, res, next) => {
+  console.log(`Methode:${req.method}`);
+  console.log(`Url:${req.url}`);
+  next();
+};
+app.use(UrlMiddleware);
 // home page
 app.get("/", (req, res) => {
-  console.log(req.url);
   res.send("Welcome Home");
 });
 // user by id
@@ -31,20 +36,19 @@ app.get("/api/users/:id", (req, res) => {
 
 // all users
 app.get("/api/users", (req, res) => {
-  // URL
-  console.log(`Url :${req.url}`);
+  // Apply middleware
   if (req.query.name) {
     // query filtration
     const userName = req.query.name;
     const queryUser = users.filter(
-      (user) => user.name === userName.toLowerCase(), // we used toLowerCase() to see if they match despite capital differences
+      (user) => user.name.toLowerCase() === userName.toLowerCase(), // we used toLowerCase() to see if they match despite capital differences
     );
     // check userName and queryUser
     console.log(queryUser);
     console.log("type of queryUser:", typeof queryUser);
     console.log(`Your query name injected is ${userName}`);
     // conditions
-    if (queryUser.length != 0 && userName) {
+    if (queryUser.length != 0) {
       res.json(queryUser);
       return;
     } else if (userName) {
@@ -60,6 +64,20 @@ app.get("/api/users", (req, res) => {
 // all posts
 app.get("/api/posts", (req, res) => {
   res.status(200).json(posts);
+});
+
+// Get posts By ID
+app.get("/api/posts/:id", (req, res) => {
+  const ID = Number(req.params.id);
+  if (ID > 0 && Number.isInteger(ID)) {
+    const post = posts.find((post) => Number(post.id) === ID);
+    if (!post) {
+      return res.status(404).send(`post with this id: ${ID} is Not found`);
+    }
+    res.json(post);
+  } else {
+    res.status(400).send("Bad request");
+  }
 });
 
 // POST request
@@ -89,6 +107,22 @@ app.post("/api/posts/", (req, res) => {
   posts.push(newPost);
   console.log(`Post Id:${newPost.id} added Succefully !`);
   res.status(201).json(newPost);
+});
+
+// PUT request
+app.put("/api/posts/:id", (req, res) => {
+  const ID = Number(req.params.id);
+  if (ID > 0 && Number.isInteger(ID)) {
+    const post = posts.find((post) => Number(post.id) === ID);
+    if (!post) {
+      return res.status(404).send(`post with this id: ${ID} is Not found`);
+    }
+    post.title = req.body.title;
+    post.content = req.body.content;
+    res.json(post);
+  } else {
+    res.status(400).send("Bad request");
+  }
 });
 
 // launch Server
