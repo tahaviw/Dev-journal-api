@@ -1,17 +1,17 @@
-### Dev Journal API
+# Dev Journal API
 
 A backend learning project focused on building a REST API with Node.js.
 
 The goal is to develop practical backend engineering skills by understanding how HTTP servers, routing, request handling, and CRUD operations work.
 
-Tech Stack
+### Tech Stack
 
 * Node.js
 * Native HTTP module
 * JavaScript
 * Postman
 
-### Current Features
+## Current Features
 
 * HTTP server setup
 * Basic routing
@@ -20,7 +20,7 @@ Tech Stack
 * Request validation
 * HTTP status codes and JSON responses
 
-### Getting Started
+## Getting Started
 ```
 git clone https://github.com/tahaviw/Dev-journal-api.git
 cd Dev-journal-api
@@ -28,7 +28,7 @@ npm install
 npm run server
 ```
 
-### Current API Routes
+## Current API Routes
 
 Method	Endpoint	Description
 
