@@ -1,4 +1,4 @@
-Dev Journal API
+### Dev Journal API
 
 A backend learning project focused on building a REST API with Node.js.
 
@@ -11,7 +11,7 @@ Tech Stack
 * JavaScript
 * Postman
 
-Current Features
+### Current Features
 
 * HTTP server setup
 * Basic routing
@@ -20,16 +20,18 @@ Current Features
 * Request validation
 * HTTP status codes and JSON responses
 
-Getting Started
-
+### Getting Started
+```
 git clone https://github.com/tahaviw/Dev-journal-api.git
 cd Dev-journal-api
 npm install
 npm run server
+```
 
-Current API Routes
+### Current API Routes
 
 Method	Endpoint	Description
+
 GET	/	Homepage
 GET	/about	About page
 GET	/api/users	Get all users
