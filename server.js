@@ -118,9 +118,22 @@ app.put("/api/posts/:id", (req, res) => {
     if (!post) {
       return res.status(404).send(`post with this id: ${ID} is Not found`);
     }
+    const changedTitle = req.body.title.trim();
+    const changedContent = req.body.content.trim();
 
-    post.title = req.body.title;
-    post.content = req.body.content;
+    if (changedContent === "" && changedTitle === "") {
+      console.log(`Title & Content Missing !!`);
+      return res.status(400).send(`Enter a Title and Content`);
+    } else if (!changedContent || changedContent === "") {
+      console.log(`Content's Missing !!`);
+      return res.status(400).send(`Enter a Content`);
+    } else if (!changedTitle || changedTitle === "") {
+      console.log(`Title's Missing !!`);
+      return res.status(400).send(`Enter a Title`);
+    }
+    post.title = changedTitle;
+    post.content = changedContent;
+    console.log("Changes Done");
     res.json(post);
   } else {
     res.status(400).send("Bad request");
