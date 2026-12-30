@@ -11,8 +11,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 // Middle Ware
 const UrlMiddleware = (req, res, next) => {
-  console.log(`Methode:${req.method}`);
-  console.log(`Url:${req.url}`);
+  // this isGreen color :'\x1b[32m%s\x1b[0m'
+  console.log("\x1b[32m%s\x1b[0m", `Methode:${req.method}`);
+  console.log("\x1b[32m%s\x1b[0m", `Url:${req.url}`);
   next();
 };
 app.use(UrlMiddleware);
@@ -117,6 +118,7 @@ app.put("/api/posts/:id", (req, res) => {
     if (!post) {
       return res.status(404).send(`post with this id: ${ID} is Not found`);
     }
+
     post.title = req.body.title;
     post.content = req.body.content;
     res.json(post);
